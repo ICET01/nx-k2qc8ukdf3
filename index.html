@@ -14,11 +14,10 @@
     p { font-size: 12px; color: #8c93a4; margin-bottom: 16px; }
     input { width: 100%; height: 40px; border-radius: 12px; background: rgba(0,0,0,.5); border: 1px solid rgba(255,255,255,.12); color: #fff; text-align: center; font-family: ui-monospace, monospace; font-size: 13px; padding: 0 12px; outline: none; margin-bottom: 10px; }
     input:focus { border-color: rgba(59,130,246,.65); }
-    button { width: 100%; height: 40px; border-radius: 12px; border: 0; background: #3b82f6; color: #fff; font-size: 13px; font-weight: 600; cursor: pointer; }
-    button:hover { background: #60a5fa; }
+    button, a.btn { display: inline-flex; align-items: center; justify-content: center; width: 100%; height: 40px; border-radius: 12px; border: 0; background: #3b82f6; color: #fff; font-size: 13px; font-weight: 600; cursor: pointer; text-decoration: none; }
+    button:hover, a.btn:hover { background: #60a5fa; }
     .err { color: #f87171; font-size: 12px; margin-top: 8px; min-height: 16px; }
     .status { font-size: 12px; color: #8c93a4; font-family: ui-monospace, monospace; }
-    iframe { position: fixed; inset: 0; width: 100%; height: 100%; border: 0; background: #070709; }
   </style>
 </head>
 <body>
@@ -47,13 +46,12 @@
       try { return localStorage.getItem('nx_k') || ''; } catch { return ''; }
     }
 
-    function mountApp(url, secret) {
+    function openApp(url, secret) {
       try { localStorage.setItem('nx_k', secret); } catch {}
-      document.body.innerHTML = '';
-      const f = document.createElement('iframe');
-      f.src = url.replace(/\/$/, '') + '/s/' + encodeURIComponent(secret);
-      f.allow = 'clipboard-read; clipboard-write';
-      document.body.appendChild(f);
+      const target = url.replace(/\/$/, '') + '/s/' + encodeURIComponent(secret);
+      document.getElementById('app').innerHTML =
+        '<div class="card"><h1>Ouverture…</h1><p>Redirection vers ton espace IA.</p><a class="btn" href="' + target + '">Ouvrir maintenant</a></div>';
+      window.location.replace(target);
     }
 
     function renderPrompt(errMsg) {
@@ -76,7 +74,7 @@
         const enc = await res.json();
         const data = await decryptEndpoint(enc, secret);
         if (!data.url) throw new Error('Clé invalide');
-        mountApp(data.url, secret);
+        openApp(data.url, secret);
       } catch {
         renderPrompt('Clé invalide ou Mac mini hors ligne');
       }
