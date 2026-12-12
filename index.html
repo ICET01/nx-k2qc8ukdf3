@@ -25,10 +25,10 @@
     button:hover, a.btn:hover { background: #60a5fa; }
     .err { color: #f87171; font-size: 12px; margin-top: 8px; min-height: 16px; }
     .status { font-size: 12px; color: #8c93a4; font-family: ui-monospace, monospace; }
-  </style>
+  @keyframes p{0%,100%{opacity:.35}50%{opacity:.85}}.sk{width:100%;max-width:560px;padding:20px;display:flex;flex-direction:column;gap:16px}.sk-r{display:flex;justify-content:flex-end}.sk-b{height:14px;border-radius:999px;background:rgba(255,255,255,.08);animation:p 1.4s ease-in-out infinite}</style>
 </head>
 <body>
-  <div id="app" class="wrap"><div class="status">Connexion…</div></div>
+  <div id="app" class="wrap"><div class="sk"><div class="sk-r"><div class="sk-b" style="width:160px;height:34px;border-radius:14px"></div></div><div class="sk-b" style="width:92%"></div><div class="sk-b" style="width:76%"></div><div class="sk-b" style="width:55%"></div></div></div>
   <script>
     const b64ToBytes = (s) => Uint8Array.from(atob(s), (c) => c.charCodeAt(0));
 
@@ -57,7 +57,7 @@
       try { localStorage.setItem('nx_k', secret); } catch {}
       const target = url.replace(/\/$/, '') + '/s/' + encodeURIComponent(secret);
       document.getElementById('app').innerHTML =
-        '<div class="card"><h1>Ouverture…</h1><p>Redirection vers ton espace IA.</p><a class="btn" href="' + target + '">Ouvrir maintenant</a></div>';
+        '<div class="sk"><div class="sk-r"><div class="sk-b" style="width:160px;height:34px;border-radius:14px"></div></div><div class="sk-b" style="width:92%"></div><div class="sk-b" style="width:76%"></div><div class="sk-b" style="width:55%"></div></div>';
       window.location.replace(target);
     }
 
