@@ -1,0 +1,9 @@
+{
+  "v": 1,
+  "alg": "AES-256-GCM",
+  "iter": 120000,
+  "salt": "hNfT+O0xpegKWTysShj5tg==",
+  "iv": "CywXGYE16lW9sv80",
+  "ct": "Q4nbJQKJjKveA7j7cRCNf0MdWP6vA1akV3soEWRUkKzMB9JlE00TXGgkDAHz8X9jw2PL5ULOEWbOAtE5pxdL7xeR9RFntovSUE9DPJTMIJwLuoZl4NCtyg==",
+  "updatedAt": "2026-12-12T01:02:52.202Z"
+}
